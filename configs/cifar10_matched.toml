@@ -1,0 +1,57 @@
+[project]
+name = "cifar10-matched-budget-example"
+parameter_tolerance = 0.05
+training_flops_tolerance = 0.10
+architecture_prior_strength = 0.02
+
+[task]
+training_examples = 45000
+classes = 10
+image_height = 32
+image_width = 32
+channels = 3
+max_parameters = 5200000
+max_training_flops = 1.30e15
+max_latency_ms = 8.0
+augmentation_strength = 0.75
+
+[priorities]
+quality = 0.45
+robustness = 0.20
+calibration = 0.15
+latency = 0.10
+model_size = 0.10
+
+[evaluation]
+seed = 4771
+split_id = "cifar10:v1:train45k-val5k-test10k"
+deterministic = true
+train_transforms = ["random_crop", "random_horizontal_flip", "color_jitter", "normalize"]
+eval_transforms = ["normalize"]
+
+[[candidates]]
+name = "small-cnn"
+architecture = "cnn"
+parameters = 4980000
+training_flops = 1.18e15
+latency_ms = 2.9
+accuracy = 0.842
+accuracy_std = 0.003
+corruption_accuracy = 0.704
+ece = 0.041
+seeds = [11, 29, 47]
+notes = "Illustrative schema values only; not a reproduced benchmark."
+
+[[candidates]]
+name = "tiny-vit"
+architecture = "vit"
+parameters = 5000000
+training_flops = 1.25e15
+latency_ms = 4.6
+accuracy = 0.856
+accuracy_std = 0.004
+corruption_accuracy = 0.731
+ece = 0.027
+seeds = [11, 29, 47]
+notes = "Illustrative schema values only; not a reproduced benchmark."
+
