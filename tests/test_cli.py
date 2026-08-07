@@ -10,6 +10,7 @@ from vision_model_selector.cli import main
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "configs" / "cifar10_matched.toml"
+TRAINING_CONFIG = ROOT / "configs" / "training" / "cifar100_random_init.toml"
 
 
 class CliTests(unittest.TestCase):
@@ -55,7 +56,17 @@ class CliTests(unittest.TestCase):
         self.assertIn("per-layer multiplier=1.0000", stdout.getvalue())
         self.assertIn("approximately stable", stdout.getvalue())
 
+    def test_training_validate_does_not_require_torch(self) -> None:
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            exit_code = main(
+                ["training", "validate", "--config", str(TRAINING_CONFIG)]
+            )
+
+        self.assertEqual(exit_code, 0)
+        self.assertIn("Valid training plan:", stdout.getvalue())
+        self.assertIn("Configuration fingerprint:", stdout.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()
-

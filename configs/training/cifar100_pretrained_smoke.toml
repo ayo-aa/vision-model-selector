@@ -1,0 +1,74 @@
+[experiment]
+name = "cifar100-transfer-colab-smoke"
+seeds = [11]
+device = "auto"
+deterministic = true
+
+[data]
+name = "cifar100"
+root = "data/cifar100"
+classes = 100
+image_size = 32
+channels = 3
+train_samples = 256
+validation_samples = 128
+test_samples = 128
+split_seed = 4771
+data_fraction = 1.0
+num_workers = 2
+download = false
+corruption_severity = 0.15
+
+[training]
+epochs = 1
+batch_size = 16
+eval_batch_size = 32
+learning_rate = 0.00005
+weight_decay = 0.05
+label_smoothing = 0.0
+optimizer = "adamw"
+scheduler = "constant"
+warmup_epochs = 0
+amp = true
+max_train_batches = 2
+max_eval_batches = 1
+gradient_clip_norm = 1.0
+checkpoint_every_epochs = 1
+checkpoint_keep_last = 2
+
+[selection]
+parameter_tolerance = 0.11
+training_flops_tolerance = 0.20
+architecture_prior_strength = 0.0
+max_parameters = 7000000
+
+[priorities]
+quality = 0.45
+robustness = 0.20
+calibration = 0.15
+latency = 0.10
+model_size = 0.10
+
+[[models]]
+name = "smoke-pretrained-resnet10t"
+architecture = "cnn"
+provider = "timm"
+pretrained = true
+model_id = "resnet10t.c3_in1k"
+freeze_backbone_epochs = 1
+input_size = 224
+
+[[models]]
+name = "smoke-pretrained-deit-tiny"
+architecture = "vit"
+provider = "timm"
+pretrained = true
+model_id = "deit_tiny_patch16_224.fb_in1k"
+freeze_backbone_epochs = 1
+input_size = 224
+patch_size = 16
+embed_dim = 192
+depth = 12
+heads = 3
+mlp_ratio = 4.0
+dropout = 0.0

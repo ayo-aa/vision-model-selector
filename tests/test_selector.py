@@ -58,8 +58,25 @@ class SelectorTests(unittest.TestCase):
         self.assertIn("Training-FLOP gap", markdown)
         self.assertIn(report.evaluation_fingerprint, json_report)
         self.assertIn('"fully_matched": true', json_report)
+        self.assertIn("may be illustrative", markdown)
+
+    def test_reports_recognize_aggregated_repeated_runs(self) -> None:
+        base = example_config()
+        measured = replace(
+            base,
+            candidates=tuple(
+                replace(candidate, notes="Aggregated from 3 completed runs")
+                for candidate in base.candidates
+            ),
+        )
+        report = select_model(measured)
+
+        markdown = render_markdown(report, measured)
+        json_report = render_json(report, measured)
+        self.assertIn("verified repeated-run measurements", markdown)
+        self.assertIn("verified repeated-run measurements", json_report)
+        self.assertNotIn("replace them with verified repeated runs", markdown)
 
 
 if __name__ == "__main__":
     unittest.main()
-

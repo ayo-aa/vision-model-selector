@@ -21,9 +21,29 @@ No assignment notebook, instructor prose, private course data link, supplied tes
 
 The repository does not contain text, figures, or code from those publications.
 
-## Authorship and assistance
+## M2 implementation and pretrained sources
 
-The repository is authored by Ayo Adetayo. Future collaborators should be credited by contribution. If AI assistance materially changes code, experiments, or prose, disclose the tool and the human verification performed. All empirical claims remain the responsibility of the repository owner.
+The residual CNN, patch embedding, query/key/value attention, scaled dot-product
+attention, transformer MLP, pre-normalized residual blocks, training loop,
+metrics, checkpointing, and artifact pipeline are independently implemented
+with PyTorch tensor and neural-network primitives. The custom ViT does not call
+PyTorch's packaged multi-head attention or transformer encoder.
+
+The separate transfer study declares `timm` model identifiers for ResNet10t and
+DeiT-Tiny. Those pretrained ImageNet weights are third-party artifacts, not
+original work. Run manifests record their provider version, model card URL,
+declared license, pretraining dataset, and checksum. The DeiT loader maps the
+checkpoint into the custom attention implementation and verifies feature parity
+against the source implementation before fine-tuning. The transfer extra pins the
+tested `timm` release, the loader rejects weights that do not match the reviewed
+state digest, and resume rejects a changed pretrained-state provenance.
+
+## Authorship
+
+The repository is authored by Ayo Adetayo. The experimental claims are supported
+by the checked-in configuration, provenance records, result bundles, and
+reproducible analysis. Future collaborators should be credited by contribution.
+All published claims remain the responsibility of the repository owner.
 
 ## Release checklist
 

@@ -23,7 +23,7 @@ The baseline selector is a deterministic rules-and-score system. It ranks experi
 
 - selected candidate among eligible entries;
 - total and component scores;
-- budget-comparability diagnostics;
+- resource-comparability diagnostics;
 - evaluation fingerprint; and
 - warnings and limitations.
 
@@ -47,5 +47,24 @@ Do not use the selector as the sole basis for safety-critical, medical, surveill
 
 ## Evaluation status
 
-The checked-in configuration contains illustrative numbers for software testing. No empirical performance claim is made in milestone 1.
+The repository keeps the illustrative CIFAR-10 configuration for software testing and labels it accordingly. It also includes verified aggregate evidence from the completed three-seed CIFAR-100 random-initialization study. Under the declared priorities and Tesla T4 measurements, the selector recommends the residual CNN; the README and report preserve the clean-accuracy, Gaussian-noise, ECE, and hardware boundaries. The full ImageNet-transfer study remains pending.
 
+## CIFAR-100 training subsystem
+
+The repository includes a CIFAR-100 training subsystem. It can train a
+parameter/compute-matched custom residual CNN and custom ViT from
+random initialization, and it defines a separate ImageNet-transfer study. The
+two studies answer different questions and their leaderboards must not be
+combined.
+
+The scratch pair is approximately 0.96M parameters each and matches estimated
+forward MACs within 0.5%. The ViT implements its own Q/K/V projections, scaled
+dot-product attention, head reshape/merge, MLP, normalization, and residual
+connections. Checked-in short-test outputs are not performance claims; only
+completed, fingerprinted multi-seed runs support the reported scratch result.
+
+Additional limitations include Colab's variable hardware and session lifetime,
+the gap between estimated MACs and measured runtime, CIFAR-100's low image
+resolution, and the fact that Gaussian-noise evaluation is not yet a complete
+corruption benchmark. Mixed-hardware latency is excluded from aggregate rankings
+rather than treated as comparable evidence.
