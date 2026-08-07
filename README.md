@@ -11,7 +11,7 @@ CNN vs. ViT: Vision Model Selector compares a residual convolutional neural netw
 - Defines a separate ImageNet-transfer study with reviewed ResNet10t and DeiT-Tiny checkpoints.
 - Measures accuracy, calibration, Gaussian-noise response, latency, throughput, memory, and compute.
 
-**Current empirical status:** The scratch study is complete: six checksum-verified 100-epoch runs from Git commit `85c672915ba495340a4df0713c55fdd7647001c3`. Across seeds `11`, `29`, and `47`, the residual CNN reaches 60.96% ± 0.18 percentage points clean top-1 accuracy, while the compact ViT reaches 55.62% ± 0.37. The ViT performs better under the one deterministic Gaussian-noise condition and has lower expected calibration error (ECE). Values are mean ± sample standard deviation; the transfer study remains pending.
+**Current empirical status:** The scratch study is complete: six checksum-verified 100-epoch runs. Across seeds `11`, `29`, and `47`, the residual CNN reaches 60.96% ± 0.18 percentage points clean top-1 accuracy, while the compact ViT reaches 55.62% ± 0.37. The ViT performs better under the one deterministic Gaussian-noise condition and has lower expected calibration error (ECE). Values are mean ± sample standard deviation; the transfer study remains pending.
 
 ## Abstract
 
