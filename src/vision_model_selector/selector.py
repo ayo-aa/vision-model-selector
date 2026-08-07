@@ -136,8 +136,13 @@ def select_model(config: ExperimentConfig) -> SelectionReport:
         f"{winner.name} has the highest declared-priority score ({winner_score.total:.4f}).",
         f"Its measured accuracy is {winner.accuracy:.3%}, corruption accuracy is "
         f"{winner.corruption_accuracy:.3%}, and ECE is {winner.ece:.3f}.",
-        get_architecture_profile(winner.architecture).inductive_bias,
     ]
+    if winner_score.architecture_prior > 0:
+        reasons.append(
+            "The disclosed architecture prior contributed "
+            f"{winner_score.architecture_prior:.4f} to the total score: "
+            f"{get_architecture_profile(winner.architecture).inductive_bias}"
+        )
     if len(scores) > 1:
         runner_score = scores[1]
         delta = winner_score.total - runner_score.total
@@ -183,4 +188,3 @@ def select_model(config: ExperimentConfig) -> SelectionReport:
         reasons=tuple(reasons),
         warnings=tuple(warnings),
     )
-

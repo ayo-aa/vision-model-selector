@@ -1,0 +1,71 @@
+[experiment]
+name = "synthetic-local-smoke"
+seeds = [11]
+device = "cpu"
+deterministic = true
+
+[data]
+name = "synthetic"
+root = "data/synthetic"
+classes = 4
+image_size = 16
+channels = 3
+train_samples = 32
+validation_samples = 8
+test_samples = 8
+split_seed = 4771
+data_fraction = 1.0
+num_workers = 0
+download = false
+corruption_severity = 0.10
+
+[training]
+epochs = 1
+batch_size = 8
+eval_batch_size = 8
+learning_rate = 0.001
+weight_decay = 0.0
+label_smoothing = 0.0
+optimizer = "adamw"
+scheduler = "constant"
+warmup_epochs = 0
+amp = false
+max_train_batches = 2
+max_eval_batches = 1
+gradient_clip_norm = 1.0
+checkpoint_every_epochs = 1
+checkpoint_keep_last = 2
+
+[selection]
+parameter_tolerance = 1.0
+training_flops_tolerance = 1.0
+architecture_prior_strength = 0.0
+
+[priorities]
+quality = 0.45
+robustness = 0.20
+calibration = 0.15
+latency = 0.10
+model_size = 0.10
+
+[[models]]
+name = "smoke-residual-cnn"
+architecture = "cnn"
+provider = "custom"
+pretrained = false
+widths = [4, 8]
+blocks = [1, 1]
+input_size = 16
+
+[[models]]
+name = "smoke-compact-vit"
+architecture = "vit"
+provider = "custom"
+pretrained = false
+patch_size = 4
+embed_dim = 16
+depth = 1
+heads = 4
+mlp_ratio = 2.0
+dropout = 0.0
+input_size = 16

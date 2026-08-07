@@ -1,0 +1,54 @@
+[project]
+name = "cifar100-random-init-controlled-comparison"
+parameter_tolerance = 0.05
+training_flops_tolerance = 0.1
+architecture_prior_strength = 0.0
+
+[task]
+training_examples = 45000
+classes = 100
+image_height = 32
+image_width = 32
+channels = 3
+max_parameters = 1100000
+augmentation_strength = 1
+
+[priorities]
+quality = 0.45
+robustness = 0.2
+calibration = 0.15
+latency = 0.1
+model_size = 0.1
+
+[evaluation]
+seed = 4771
+split_id = "cifar100:v1:stratified:seed4771:fraction1:53ff0b1659b048c7"
+deterministic = true
+train_transforms = ["random_crop_padding_4", "random_horizontal_flip", "normalize"]
+eval_transforms = ["normalize"]
+
+[[candidates]]
+name = "scratch-residual-cnn"
+architecture = "cnn"
+parameters = 959452
+training_flops = 1.833912576e+15
+latency_ms = 3.14209916648
+accuracy = 0.609566668669
+accuracy_std = 0.00178980974848
+corruption_accuracy = 0.0503000008563
+ece = 0.135358974338
+seeds = [11, 29, 47]
+notes = "Aggregated from 3 completed runs; config=753e5125d6a3e364; model=f2cf8025974936e4; corruption=deterministic_gaussian_noise(pixel_std=0.15, clamp=[0,1]); latency scope=post-dataset tensor transfer, model adapter, and model forward; latency included from one hardware/software profile"
+
+[[candidates]]
+name = "scratch-compact-vit"
+architecture = "vit"
+parameters = 955236
+training_flops = 1.825604352e+15
+latency_ms = 10.4951581667
+accuracy = 0.556166688601
+accuracy_std = 0.00365012382316
+corruption_accuracy = 0.129033329586
+ece = 0.117890191575
+seeds = [11, 29, 47]
+notes = "Aggregated from 3 completed runs; config=753e5125d6a3e364; model=22d2238248e1bd17; corruption=deterministic_gaussian_noise(pixel_std=0.15, clamp=[0,1]); latency scope=post-dataset tensor transfer, model adapter, and model forward; latency included from one hardware/software profile"

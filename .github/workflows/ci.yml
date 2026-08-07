@@ -3,6 +3,7 @@ name: ci
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -29,3 +30,40 @@ jobs:
         run: |
           vision-model-selector validate --config configs/cifar10_matched.toml
           vision-model-selector recommend --config configs/cifar10_matched.toml --format json > /tmp/selection.json
+
+  training-smoke:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install optional PyTorch training dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -e '.[train]'
+      - name: Run complete test suite with PyTorch
+        run: python -m unittest discover -s tests -v
+      - name: Run network-free training smoke
+        run: |
+          vision-model-selector training validate --config configs/training/synthetic_smoke.toml
+          vision-model-selector training budget --config configs/training/synthetic_smoke.toml
+          vision-model-selector training run --config configs/training/synthetic_smoke.toml --candidate smoke-residual-cnn --seed 11 --output-dir /tmp/vision-selector-smoke --device cpu --resume none
+          vision-model-selector training run --config configs/training/synthetic_smoke.toml --candidate smoke-compact-vit --seed 11 --output-dir /tmp/vision-selector-smoke --device cpu --resume none
+
+  pretrained-network-check:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install exact transfer-learning dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -e '.[train]'
+      - name: Download and verify pinned public checkpoints
+        env:
+          VISION_MODEL_SELECTOR_NETWORK_TESTS: "1"
+        run: python -m unittest discover -s tests -p 'test_torch_pretrained.py' -v

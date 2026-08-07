@@ -9,6 +9,24 @@ from .schema import ExperimentConfig
 from .selector import SelectionReport
 
 
+def _interpretation_notice(config: ExperimentConfig) -> str:
+    aggregated = all(
+        len(candidate.seeds) >= 3
+        and candidate.notes.startswith("Aggregated from ")
+        for candidate in config.candidates
+    )
+    if aggregated:
+        return (
+            "These verified repeated-run measurements apply only to the declared "
+            "dataset, preprocessing, seeds, hardware, constraints, and priorities; "
+            "they are not universal architecture benchmarks."
+        )
+    return (
+        "These measurements may be illustrative. Verify their provenance before "
+        "treating them as empirical claims."
+    )
+
+
 def report_to_dict(report: SelectionReport, config: ExperimentConfig) -> dict[str, Any]:
     return {
         "project": report.project_name,
@@ -49,7 +67,7 @@ def report_to_dict(report: SelectionReport, config: ExperimentConfig) -> dict[st
         ],
         "reasons": list(report.reasons),
         "warnings": list(report.warnings),
-        "notice": "Example measurements are not benchmark claims; verify provenance before publication.",
+        "notice": _interpretation_notice(config),
     }
 
 
@@ -112,9 +130,8 @@ def render_markdown(report: SelectionReport, config: ExperimentConfig) -> str:
             "## Interpretation boundary",
             "",
             "The selector is a transparent weighted baseline, not a learned architecture oracle. "
-            "Example measurements are not benchmark claims; replace them with verified repeated runs.",
+            + _interpretation_notice(config),
             "",
         ]
     )
     return "\n".join(lines)
-

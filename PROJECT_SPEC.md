@@ -4,13 +4,19 @@
 
 Teams often choose a CNN or ViT from headline accuracy, then discover that the comparison used different data augmentation, parameter counts, compute, seeds, or test preprocessing. The resulting model choice is hard to defend and may not survive deployment constraints.
 
-Vision Model Selector makes the comparison explicit and reproducible. The package validates experiment metadata, enforces deterministic evaluation, checks budget comparability, and converts measured results into an auditable decision report.
+CNN vs. ViT: Vision Model Selector makes the comparison explicit and reproducible. The package validates experiment metadata, enforces deterministic evaluation, checks budget comparability, and converts measured results into an auditable decision report.
 
 ## Research question
 
 Under matched parameter, optimization, data, and hardware budgets, when does a compact vision transformer outperform a convolutional model on quality, robustness, calibration, and operational efficiency?
 
 The tool must not encode “CNN wins on small data” or “ViT wins at scale” as a fixed answer. Those are hypotheses to test. Measurements dominate the recommendation; task-level priors are exposed and small.
+
+Milestone 2 separates this into two empirical arms. The primary arm compares both
+architectures from random initialization, isolating their learned inductive biases
+under one training protocol. The transfer arm compares reviewed ImageNet-pretrained
+representations under one fine-tuning protocol. Transfer results are not evidence
+about learning from scratch and therefore cannot be merged with the primary arm.
 
 ## Milestone 1: decision and evaluation scaffold
 
@@ -28,11 +34,32 @@ Included:
 
 Not included yet:
 
-- dataset downloads;
-- training loops or distributed execution;
 - a learned meta-model for architecture selection;
 - benchmark claims based only on the example numbers;
 - automatic deployment.
+
+## Milestone 2: CIFAR-100 training and Colab execution
+
+Implemented:
+
+1. Explicit-download CIFAR-100 adapter with a fixed stratified split and nested data fractions.
+2. Parameter- and MAC-matched residual CNN and custom ViT implementations.
+3. Explicit Q/K/V multi-head self-attention and pre-normalized transformer blocks.
+4. AdamW training with warmup/cosine scheduling, AMP, gradient clipping, and validation checkpoint selection.
+5. Accuracy, top-5, NLL, ECE, Brier score, fine/coarse class analysis, corruption accuracy, latency, memory, and compute estimates.
+6. Full-state checkpoint/resume with compatibility checks, bounded retention, and checksum-verified Drive artifacts.
+7. Per-seed aggregation into the existing measured-candidate TOML schema.
+8. A thin Colab notebook that checks out one Git commit and contains no model logic or credentials.
+9. A separately labeled ImageNet-transfer configuration with pretrained-weight provenance.
+10. Attempt-level completion markers that prevent stale results from a failed rerun being aggregated.
+11. Mixed-hardware detection that excludes incomparable latency from ranking while retaining quality evidence.
+
+Not yet implemented:
+
+- a complete CIFAR-100-C or multi-corruption suite beyond deterministic Gaussian noise;
+- fixed-wall-clock or multi-GPU training;
+- paired bootstrap/equivalence tests;
+- automated model serving or deployment.
 
 ## Matched-budget experiment design
 
@@ -120,15 +147,6 @@ Eligible candidates receive a weighted score over:
 Metrics are bounded to `[0, 1]`. Weights must sum to one. A small, explicit architecture prior can represent the data regime when evidence is sparse, but it is capped and listed in the report.
 
 The report includes component scores so a reviewer can reproduce the decision by hand. It is not a statistically learned selector.
-
-## Milestone 2 candidates
-
-- PyTorch CNN and ViT reference implementations behind an optional dependency.
-- Training and profiling adapters.
-- CIFAR-10/100 and domain-dataset manifests without redistributing data.
-- Repeated-seed orchestration and confidence intervals.
-- Calibration and corruption evaluators.
-- MLflow or Weights & Biases export adapters.
 
 ## Milestone 3 candidates
 
