@@ -1,4 +1,4 @@
-# Model card: baseline vision architecture selector
+# Model card for CNN vs. ViT: Vision Model Selector
 
 ## Summary
 

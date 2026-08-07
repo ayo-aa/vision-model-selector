@@ -4,7 +4,7 @@
 
 Open it in Colab:
 
-<https://colab.research.google.com/github/ayo-aa/vision-model-selector/blob/main/notebooks/colab_runner.ipynb>
+<https://colab.research.google.com/github/ayo-aa/cnn-vs-vit-model-selector/blob/main/notebooks/colab_runner.ipynb>
 
 ## Before a run
 

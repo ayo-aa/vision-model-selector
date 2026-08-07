@@ -4,7 +4,7 @@
 
 Teams often choose a CNN or ViT from headline accuracy, then discover that the comparison used different data augmentation, parameter counts, compute, seeds, or test preprocessing. The resulting model choice is hard to defend and may not survive deployment constraints.
 
-Vision Model Selector makes the comparison explicit and reproducible. The package validates experiment metadata, enforces deterministic evaluation, checks budget comparability, and converts measured results into an auditable decision report.
+CNN vs. ViT: Vision Model Selector makes the comparison explicit and reproducible. The package validates experiment metadata, enforces deterministic evaluation, checks budget comparability, and converts measured results into an auditable decision report.
 
 ## Research question
 

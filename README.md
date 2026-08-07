@@ -1,8 +1,10 @@
-# Vision model selector
+# CNN vs. ViT: Vision Model Selector
+
+A reproducible system for choosing between vision architectures based on accuracy, reliability, and inference speed.
 
 ## TL;DR
 
-Vision Model Selector compares a residual convolutional neural network (CNN) with a Vision Transformer (ViT) under controlled parameter counts, compute, data, training, and evaluation conditions.
+CNN vs. ViT: Vision Model Selector compares a residual convolutional neural network (CNN) with a Vision Transformer (ViT) under controlled parameter counts, compute, data, training, and evaluation conditions.
 
 - Implements the residual CNN, multi-head self-attention, and transformer blocks directly with PyTorch primitives.
 - Trains both architectures from random initialization on CIFAR-100.
@@ -19,7 +21,7 @@ The evaluation covers predictive quality, calibration, noise response, latency, 
 
 ## Motivation and contributions
 
-Model comparisons can produce misleading conclusions when they use different parameter counts, training compute, data augmentation, validation rules, seeds, or test preprocessing. Vision Model Selector makes those choices explicit and checks them before it produces a recommendation.
+Model comparisons can produce misleading conclusions when they use different parameter counts, training compute, data augmentation, validation rules, seeds, or test preprocessing. The project makes those choices explicit and checks them before it produces a recommendation.
 
 The project combines four technical contributions:
 

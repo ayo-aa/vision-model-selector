@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "vision-model-selector"
 version = "0.1.0"
-description = "Auditable CNN-versus-ViT experiment validation and model selection"
+description = "Reproducible CNN-versus-ViT model selection across accuracy, reliability, and inference speed"
 readme = "README.md"
 requires-python = ">=3.11"
 license = {file = "LICENSE"}

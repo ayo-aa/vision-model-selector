@@ -1,2 +1,1 @@
-"""Regression tests for Vision Model Selector."""
-
+"""Regression tests for CNN vs. ViT: Vision Model Selector."""
