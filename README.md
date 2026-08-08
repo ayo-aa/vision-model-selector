@@ -299,13 +299,21 @@ Every reported scratch run uses the same clean Git commit, fixed split, software
 
 Potential extensions include data-fraction scaling curves, multiple corruption families, activation and gradient diagnostics, paired statistical tests, multi-GPU training, Pareto-front selection, and deployment profiling.
 
-## Data, provenance, and license
+## Data, sources, and license
 
 - [DATA_USAGE.md](DATA_USAGE.md) documents data access, storage, and publication boundaries.
-- [PROVENANCE.md](PROVENANCE.md) records implementation boundaries, pretrained sources, and authorship disclosure.
 - [MODEL_CARD.md](MODEL_CARD.md) describes intended use and model limitations.
 - [PROJECT_SPEC.md](PROJECT_SPEC.md) contains the complete research protocol.
 - [LICENSE](LICENSE) defines the terms for reusing the independently written project code.
+
+Research foundations:
+
+- Yann LeCun, Leon Bottou, Yoshua Bengio, and Patrick Haffner, [“Gradient-Based Learning Applied to Document Recognition”](https://doi.org/10.1109/5.726791), 1998.
+- Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun, [“Deep Residual Learning for Image Recognition”](https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html), 2016.
+- Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun, [“Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification”](https://openaccess.thecvf.com/content_iccv_2015/html/He_Delving_Deep_into_ICCV_2015_paper.html), 2015.
+- Alexey Dosovitskiy et al., [“An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale”](https://openreview.net/forum?id=YicbFdNTTy), 2021.
+- Dan Hendrycks and Thomas Dietterich, [“Benchmarking Neural Network Robustness to Common Corruptions and Perturbations”](https://openreview.net/forum?id=HJz6tiCqYm), 2019.
+- Chuan Guo, Geoff Pleiss, Yu Sun, and Kilian Q. Weinberger, [“On Calibration of Modern Neural Networks”](https://proceedings.mlr.press/v70/guo17a.html), 2017.
 
 ## How to run the project
 
